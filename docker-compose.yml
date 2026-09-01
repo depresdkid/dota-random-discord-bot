@@ -1,0 +1,11 @@
+services:
+  bot:
+    build: .
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./bot.py:/app/bot.py:ro
+      - ./randomizer.py:/app/randomizer.py:ro
+      - ./inventory.py:/app/inventory.py:ro
+      - ./data:/app/data:ro

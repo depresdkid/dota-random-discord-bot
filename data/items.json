@@ -1,0 +1,282 @@
+{
+  "boots": [
+    {
+      "key": "phase_boots",
+      "name": "Phase Boots"
+    },
+    {
+      "key": "power_treads",
+      "name": "Power Treads"
+    },
+    {
+      "key": "travel_boots",
+      "name": "Boots of Travel"
+    },
+    {
+      "key": "guardian_greaves",
+      "name": "Guardian Greaves"
+    },
+    {
+      "key": "boots_of_bearing",
+      "name": "Boots of Bearing"
+    }
+  ],
+  "items": [
+    {
+      "key": "abyssal_blade",
+      "name": "Abyssal Blade"
+    },
+    {
+      "key": "aeon_disk",
+      "name": "Aeon Disk"
+    },
+    {
+      "key": "aether_lens",
+      "name": "Aether Lens"
+    },
+    {
+      "key": "ultimate_scepter",
+      "name": "Aghanim's Scepter"
+    },
+    {
+      "key": "arcane_blink",
+      "name": "Arcane Blink"
+    },
+    {
+      "key": "armlet",
+      "name": "Armlet of Mordiggian"
+    },
+    {
+      "key": "assault",
+      "name": "Assault Cuirass"
+    },
+    {
+      "key": "bfury",
+      "name": "Battle Fury"
+    },
+    {
+      "key": "black_king_bar",
+      "name": "Black King Bar"
+    },
+    {
+      "key": "blade_mail",
+      "name": "Blade Mail"
+    },
+    {
+      "key": "bloodstone",
+      "name": "Bloodstone"
+    },
+    {
+      "key": "bloodthorn",
+      "name": "Bloodthorn"
+    },
+    {
+      "key": "butterfly",
+      "name": "Butterfly"
+    },
+    {
+      "key": "consecrated_wraps",
+      "name": "Consecrated Wraps"
+    },
+    {
+      "key": "crellas_crozier",
+      "name": "Crella's Crozier"
+    },
+    {
+      "key": "crimson_guard",
+      "name": "Crimson Guard"
+    },
+    {
+      "key": "greater_crit",
+      "name": "Daedalus"
+    },
+    {
+      "key": "dagon",
+      "name": "Dagon"
+    },
+    {
+      "key": "desolator",
+      "name": "Desolator"
+    },
+    {
+      "key": "disperser",
+      "name": "Disperser"
+    },
+    {
+      "key": "rapier",
+      "name": "Divine Rapier"
+    },
+    {
+      "key": "essence_distiller",
+      "name": "Essence Distiller"
+    },
+    {
+      "key": "eternal_shroud",
+      "name": "Eternal Shroud"
+    },
+    {
+      "key": "ethereal_blade",
+      "name": "Ethereal Blade"
+    },
+    {
+      "key": "skadi",
+      "name": "Eye of Skadi"
+    },
+    {
+      "key": "gungir",
+      "name": "Gleipnir"
+    },
+    {
+      "key": "glimmer_cape",
+      "name": "Glimmer Cape"
+    },
+    {
+      "key": "hand_of_midas",
+      "name": "Hand of Midas"
+    },
+    {
+      "key": "harpoon",
+      "name": "Harpoon"
+    },
+    {
+      "key": "heart",
+      "name": "Heart of Tarrasque"
+    },
+    {
+      "key": "heavens_halberd",
+      "name": "Heaven's Halberd"
+    },
+    {
+      "key": "helm_of_the_overlord",
+      "name": "Helm of the Overlord"
+    },
+    {
+      "key": "holy_locket",
+      "name": "Holy Locket"
+    },
+    {
+      "key": "hurricane_pike",
+      "name": "Hurricane Pike"
+    },
+    {
+      "key": "hydras_breath",
+      "name": "Hydra's Breath"
+    },
+    {
+      "key": "kaya_and_sange",
+      "name": "Kaya and Sange"
+    },
+    {
+      "key": "angels_demise",
+      "name": "Khanda"
+    },
+    {
+      "key": "sphere",
+      "name": "Linken's Sphere"
+    },
+    {
+      "key": "lotus_orb",
+      "name": "Lotus Orb"
+    },
+    {
+      "key": "mage_slayer",
+      "name": "Mage Slayer"
+    },
+    {
+      "key": "manta",
+      "name": "Manta Style"
+    },
+    {
+      "key": "meteor_hammer",
+      "name": "Meteor Hammer"
+    },
+    {
+      "key": "mjollnir",
+      "name": "Mjollnir"
+    },
+    {
+      "key": "monkey_king_bar",
+      "name": "Monkey King Bar"
+    },
+    {
+      "key": "nullifier",
+      "name": "Nullifier"
+    },
+    {
+      "key": "octarine_core",
+      "name": "Octarine Core"
+    },
+    {
+      "key": "overwhelming_blink",
+      "name": "Overwhelming Blink"
+    },
+    {
+      "key": "devastator",
+      "name": "Parasma"
+    },
+    {
+      "key": "pipe",
+      "name": "Pipe of Insight"
+    },
+    {
+      "key": "radiance",
+      "name": "Radiance"
+    },
+    {
+      "key": "refresher",
+      "name": "Refresher Orb"
+    },
+    {
+      "key": "revenants_brooch",
+      "name": "Revenant's Brooch"
+    },
+    {
+      "key": "sange_and_yasha",
+      "name": "Sange and Yasha"
+    },
+    {
+      "key": "satanic",
+      "name": "Satanic"
+    },
+    {
+      "key": "sheepstick",
+      "name": "Scythe of Vyse"
+    },
+    {
+      "key": "shivas_guard",
+      "name": "Shiva's Guard"
+    },
+    {
+      "key": "silver_edge",
+      "name": "Silver Edge"
+    },
+    {
+      "key": "solar_crest",
+      "name": "Solar Crest"
+    },
+    {
+      "key": "spirit_vessel",
+      "name": "Spirit Vessel"
+    },
+    {
+      "key": "swift_blink",
+      "name": "Swift Blink"
+    },
+    {
+      "key": "vladmir",
+      "name": "Vladmir's Offering"
+    },
+    {
+      "key": "wind_waker",
+      "name": "Wind Waker"
+    },
+    {
+      "key": "yasha_and_kaya",
+      "name": "Yasha and Kaya"
+    }
+  ],
+  "exclusive_groups": [
+    ["arcane_blink", "overwhelming_blink", "swift_blink"],
+    ["kaya_and_sange", "sange_and_yasha", "yasha_and_kaya"]
+  ]
+}
