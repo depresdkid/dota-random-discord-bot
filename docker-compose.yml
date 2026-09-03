@@ -2,8 +2,25 @@ services:
   bot:
     build: .
     restart: unless-stopped
+    init: true
     env_file:
       - .env
+    environment:
+      ZAPRET_ENABLE: ${ZAPRET_ENABLE:-1}
+      ZAPRET_STRATEGY: ${ZAPRET_STRATEGY:-alt11}
+      ZAPRET_INTERFACE: ${ZAPRET_INTERFACE:-any}
+      ZAPRET_FIREWALL: ${ZAPRET_FIREWALL:-nftables}
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+      - SETPCAP
+      - SETUID
+      - SETGID
+      - SYS_ADMIN
+    security_opt:
+      - apparmor:unconfined
+    # Если nfqws не стартует: раскомментируйте строку ниже
+    # privileged: true
     volumes:
       - ./bot.py:/app/bot.py:ro
       - ./randomizer.py:/app/randomizer.py:ro
