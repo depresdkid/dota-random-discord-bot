@@ -80,6 +80,17 @@ class Pool:
     def roll_party(self, names: list[str]) -> list[tuple[str, Build]]:
         if not names:
             raise ValueError("Список игроков пуст")
+        return self._roll_named(names)
+
+    def roll_match(self, team_size: int = 5) -> tuple[list[Build], list[Build]]:
+        total = team_size * 2
+        if total > len(self.heroes):
+            raise ValueError("Игроков больше, чем героев в пуле")
+        heroes = random.sample(self.heroes, total)
+        builds = [self.roll(hero=hero) for hero in heroes]
+        return builds[:team_size], builds[team_size:]
+
+    def _roll_named(self, names: list[str]) -> list[tuple[str, Build]]:
         if len(names) > len(self.heroes):
             raise ValueError("Игроков больше, чем героев в пуле")
         heroes = random.sample(self.heroes, len(names))

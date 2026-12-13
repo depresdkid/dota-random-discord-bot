@@ -25,6 +25,8 @@ MISSING = (48, 42, 36, 255)
 TEXT = (236, 228, 214, 255)
 TEXT_MUTED = (168, 156, 138, 255)
 ROW_LINE = (42, 36, 30, 255)
+TEAM_A_BAR = (38, 92, 48, 255)
+TEAM_B_BAR = (122, 42, 42, 255)
 
 
 def _load_icon(item: Item) -> Image.Image:
@@ -98,28 +100,70 @@ def _fit_text(text: str, font: ImageFont.FreeTypeFont, max_width: int) -> str:
 def render_party(players: list[tuple[str, Build]]) -> BytesIO:
     if not players:
         raise ValueError("Нет игроков для драфта")
+    return _to_png(_party_canvas(players))
 
+
+def render_match(
+    team_a: str,
+    roster_a: list[Build],
+    team_b: str,
+    roster_b: list[Build],
+) -> BytesIO:
+    if not roster_a or not roster_b:
+        raise ValueError("Обе команды должны быть заполнены")
+    unnamed_a = [("", build) for build in roster_a]
+    unnamed_b = [("", build) for build in roster_b]
+    return _to_png(_match_canvas(team_a, unnamed_a, team_b, unnamed_b))
+
+
+def _party_layout(players: list[tuple[str, Build]]) -> dict:
     scale = 2
     slot_size = (88 * scale, 64 * scale)
     gap = 5 * scale
     pad = 10 * scale
     name_width = 250
     inner_gap = 12 * scale
-
-    name_font = _font("DejaVuSans-Bold.ttf", 22)
-    hero_font = _font("DejaVuSans.ttf", 16)
-
     inventories = [_inventory_row(build.slots, slot_size, gap) for _, build in players]
     portraits = [_load_hero(build.hero, slot_size[1]) for _, build in players]
     portrait_width = max(image.width for image in portraits)
-
+    inv_width = max(image.width for image in inventories)
     row_height = slot_size[1]
-    width = pad * 2 + name_width + inner_gap + portrait_width + inner_gap + inventories[0].width
-    height = pad * 2 + len(players) * row_height + (len(players) - 1) * gap
-    canvas = Image.new("RGBA", (width, height), BG)
-    draw = ImageDraw.Draw(canvas)
+    width = pad * 2 + name_width + inner_gap + portrait_width + inner_gap + inv_width
+    return {
+        "gap": gap,
+        "pad": pad,
+        "name_width": name_width,
+        "inner_gap": inner_gap,
+        "inventories": inventories,
+        "portraits": portraits,
+        "portrait_width": portrait_width,
+        "row_height": row_height,
+        "width": width,
+        "name_font": _font("DejaVuSans-Bold.ttf", 22),
+        "hero_font": _font("DejaVuSans.ttf", 16),
+        "title_font": _font("DejaVuSans-Bold.ttf", 28),
+    }
 
-    y = pad
+
+def _draw_party_rows(
+    canvas: Image.Image,
+    players: list[tuple[str, Build]],
+    layout: dict,
+    y: int,
+    portraits: list[Image.Image],
+    inventories: list[Image.Image],
+) -> int:
+    draw = ImageDraw.Draw(canvas)
+    pad = layout["pad"]
+    gap = layout["gap"]
+    name_width = layout["name_width"]
+    inner_gap = layout["inner_gap"]
+    portrait_width = layout["portrait_width"]
+    row_height = layout["row_height"]
+    width = canvas.width
+    name_font = layout["name_font"]
+    hero_font = layout["hero_font"]
+
     for index, ((name, build), portrait, inventory) in enumerate(
         zip(players, portraits, inventories)
     ):
@@ -127,17 +171,22 @@ def render_party(players: list[tuple[str, Build]]) -> BytesIO:
             line_y = y - gap // 2
             draw.line([(pad, line_y), (width - pad, line_y)], fill=ROW_LINE, width=1)
 
-        text_x = pad
-        fitted_name = _fit_text(name, name_font, name_width)
-        fitted_hero = _fit_text(build.hero.name, hero_font, name_width)
-        name_box = name_font.getbbox(fitted_name)
-        hero_box = hero_font.getbbox(fitted_hero)
-        name_h = name_box[3] - name_box[1]
-        hero_h = hero_box[3] - hero_box[1]
-        block_h = name_h + 6 + hero_h
-        text_y = y + (row_height - block_h) // 2
-        draw.text((text_x, text_y), fitted_name, font=name_font, fill=TEXT)
-        draw.text((text_x, text_y + name_h + 6), fitted_hero, font=hero_font, fill=TEXT_MUTED)
+        fitted_hero = _fit_text(build.hero.name, name_font if not name else hero_font, name_width)
+        if name:
+            fitted_name = _fit_text(name, name_font, name_width)
+            name_box = name_font.getbbox(fitted_name)
+            hero_box = hero_font.getbbox(fitted_hero)
+            name_h = name_box[3] - name_box[1]
+            hero_h = hero_box[3] - hero_box[1]
+            block_h = name_h + 6 + hero_h
+            text_y = y + (row_height - block_h) // 2
+            draw.text((pad, text_y), fitted_name, font=name_font, fill=TEXT)
+            draw.text((pad, text_y + name_h + 6), fitted_hero, font=hero_font, fill=TEXT_MUTED)
+        else:
+            hero_box = name_font.getbbox(fitted_hero)
+            hero_h = hero_box[3] - hero_box[1]
+            text_y = y + (row_height - hero_h) // 2
+            draw.text((pad, text_y), fitted_hero, font=name_font, fill=TEXT)
 
         portrait_x = pad + name_width + inner_gap + (portrait_width - portrait.width)
         canvas.paste(portrait, (portrait_x, y), portrait)
@@ -145,8 +194,95 @@ def render_party(players: list[tuple[str, Build]]) -> BytesIO:
         inv_x = pad + name_width + inner_gap + portrait_width + inner_gap
         canvas.paste(inventory, (inv_x, y), inventory)
         y += row_height + gap
+    return y
 
-    return _to_png(canvas)
+
+def _party_canvas(players: list[tuple[str, Build]]) -> Image.Image:
+    layout = _party_layout(players)
+    pad = layout["pad"]
+    gap = layout["gap"]
+    row_height = layout["row_height"]
+    height = pad * 2 + len(players) * row_height + (len(players) - 1) * gap
+    canvas = Image.new("RGBA", (layout["width"], height), BG)
+    _draw_party_rows(
+        canvas,
+        players,
+        layout,
+        pad,
+        layout["portraits"],
+        layout["inventories"],
+    )
+    return canvas
+
+
+def _match_canvas(
+    team_a: str,
+    roster_a: list[tuple[str, Build]],
+    team_b: str,
+    roster_b: list[tuple[str, Build]],
+) -> Image.Image:
+    all_players = roster_a + roster_b
+    layout = _party_layout(all_players)
+    pad = layout["pad"]
+    gap = layout["gap"]
+    row_height = layout["row_height"]
+    header_h = 52
+    section_gap = pad
+    height = (
+        pad
+        + header_h
+        + gap
+        + len(roster_a) * row_height
+        + (len(roster_a) - 1) * gap
+        + section_gap
+        + header_h
+        + gap
+        + len(roster_b) * row_height
+        + (len(roster_b) - 1) * gap
+        + pad
+    )
+    canvas = Image.new("RGBA", (layout["width"], height), BG)
+    draw = ImageDraw.Draw(canvas)
+    split = len(roster_a)
+
+    def draw_header(y: int, title: str, color: tuple[int, int, int, int]) -> int:
+        draw.rounded_rectangle(
+            [pad, y, canvas.width - pad, y + header_h],
+            radius=8,
+            fill=color,
+        )
+        fitted = _fit_text(title, layout["title_font"], canvas.width - pad * 4)
+        box = layout["title_font"].getbbox(fitted)
+        text_h = box[3] - box[1]
+        draw.text(
+            (pad + 16, y + (header_h - text_h) // 2 - box[1]),
+            fitted,
+            font=layout["title_font"],
+            fill=TEXT,
+        )
+        return y + header_h + gap
+
+    y = pad
+    y = draw_header(y, team_a, TEAM_A_BAR)
+    y = _draw_party_rows(
+        canvas,
+        roster_a,
+        layout,
+        y,
+        layout["portraits"][:split],
+        layout["inventories"][:split],
+    )
+    y += section_gap - gap
+    y = draw_header(y, team_b, TEAM_B_BAR)
+    _draw_party_rows(
+        canvas,
+        roster_b,
+        layout,
+        y,
+        layout["portraits"][split:],
+        layout["inventories"][split:],
+    )
+    return canvas
 
 
 def _to_png(canvas: Image.Image) -> BytesIO:

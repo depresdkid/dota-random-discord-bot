@@ -6,12 +6,13 @@ import discord
 from discord import app_commands
 from discord.ext import commands
 
-from inventory import render_inventory, render_party
+from inventory import render_inventory, render_match, render_party
 from randomizer import Build, Pool
 
 TOKEN = os.getenv("DISCORD_TOKEN", "").strip()
 GUILD_ID = os.getenv("DISCORD_GUILD_ID", "").strip()
 MAX_PLAYERS = 10
+TEAM_SIZE = 5
 
 if not TOKEN:
     print("Переменная DISCORD_TOKEN не задана", file=sys.stderr)
@@ -87,6 +88,51 @@ async def random_build(
         embed, file = await asyncio.to_thread(_party_message, players)
 
     await interaction.followup.send(embed=embed, file=file)
+
+
+@bot.tree.command(name="матч", description="Две команды по 5 героев: герои не повторяются")
+@app_commands.describe(
+    команда1="Название первой команды",
+    команда2="Название второй команды",
+)
+async def random_match(
+    interaction: discord.Interaction,
+    команда1: str,
+    команда2: str,
+) -> None:
+    await interaction.response.defer()
+    roster_a, roster_b = pool.roll_match(TEAM_SIZE)
+    embed, file = await asyncio.to_thread(
+        _match_message,
+        команда1.strip(),
+        roster_a,
+        команда2.strip(),
+        roster_b,
+    )
+    await interaction.followup.send(embed=embed, file=file)
+
+
+def _match_message(
+    team_a: str,
+    roster_a: list[Build],
+    team_b: str,
+    roster_b: list[Build],
+) -> tuple[discord.Embed, discord.File]:
+    def lines(roster: list[Build]) -> str:
+        return "\n".join(f"• {build.hero.name}" for build in roster)
+
+    embed = discord.Embed(
+        title=f"{team_a}  vs  {team_b}",
+        description=f"**{team_a}**\n{lines(roster_a)}\n\n**{team_b}**\n{lines(roster_b)}",
+        color=0x2B2D31,
+    )
+    embed.set_image(url="attachment://match.png")
+    embed.set_footer(text="Герои уникальны на весь матч")
+    file = discord.File(
+        render_match(team_a, roster_a, team_b, roster_b),
+        filename="match.png",
+    )
+    return embed, file
 
 
 def _party_message(players: list[tuple[str, Build]]) -> tuple[discord.Embed, discord.File]:
