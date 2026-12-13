@@ -70,10 +70,11 @@ class Pool:
             raise ValueError("Нужно минимум 5 предметов для сборки")
 
     def roll(self, hero: Hero | None = None) -> Build:
+        boot = random.choice(self.boots)
         return Build(
             hero=hero or random.choice(self.heroes),
-            boot=random.choice(self.boots),
-            items=self._pick_items(5),
+            boot=boot,
+            items=self._pick_items(5, blocked=set(self._exclusive_of.get(boot.key, ()))),
         )
 
     def roll_party(self, names: list[str]) -> list[tuple[str, Build]]:
@@ -84,11 +85,11 @@ class Pool:
         heroes = random.sample(self.heroes, len(names))
         return [(name, self.roll(hero=hero)) for name, hero in zip(names, heroes)]
 
-    def _pick_items(self, count: int) -> tuple[Item, ...]:
+    def _pick_items(self, count: int, blocked: set[str] | None = None) -> tuple[Item, ...]:
         shuffled = list(self.items)
         random.shuffle(shuffled)
         picked: list[Item] = []
-        blocked: set[str] = set()
+        blocked = set(blocked or ())
 
         for item in shuffled:
             if item.key in blocked:

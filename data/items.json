@@ -19,6 +19,10 @@
     {
       "key": "boots_of_bearing",
       "name": "Boots of Bearing"
+    },
+    {
+      "key": "berserkers_sabatons",
+      "name": "Sabatons of Mordiggian"
     }
   ],
   "items": [
@@ -73,6 +77,10 @@
     {
       "key": "butterfly",
       "name": "Butterfly"
+    },
+    {
+      "key": "caduceus",
+      "name": "Caduceus"
     },
     {
       "key": "consecrated_wraps",
@@ -139,14 +147,6 @@
       "name": "Heart of Tarrasque"
     },
     {
-      "key": "heavens_halberd",
-      "name": "Heaven's Halberd"
-    },
-    {
-      "key": "helm_of_the_overlord",
-      "name": "Helm of the Overlord"
-    },
-    {
       "key": "holy_locket",
       "name": "Holy Locket"
     },
@@ -163,10 +163,6 @@
       "name": "Kaya and Sange"
     },
     {
-      "key": "angels_demise",
-      "name": "Khanda"
-    },
-    {
       "key": "sphere",
       "name": "Linken's Sphere"
     },
@@ -181,10 +177,6 @@
     {
       "key": "manta",
       "name": "Manta Style"
-    },
-    {
-      "key": "meteor_hammer",
-      "name": "Meteor Hammer"
     },
     {
       "key": "mjollnir",
@@ -223,10 +215,6 @@
       "name": "Refresher Orb"
     },
     {
-      "key": "revenants_brooch",
-      "name": "Revenant's Brooch"
-    },
-    {
       "key": "sange_and_yasha",
       "name": "Sange and Yasha"
     },
@@ -247,12 +235,20 @@
       "name": "Silver Edge"
     },
     {
+      "key": "skypiercer",
+      "name": "Skypiercer"
+    },
+    {
       "key": "solar_crest",
       "name": "Solar Crest"
     },
     {
       "key": "spirit_vessel",
       "name": "Spirit Vessel"
+    },
+    {
+      "key": "starforge",
+      "name": "Starforge"
     },
     {
       "key": "swift_blink",
@@ -273,6 +269,7 @@
   ],
   "exclusive_groups": [
     ["arcane_blink", "overwhelming_blink", "swift_blink"],
-    ["kaya_and_sange", "sange_and_yasha", "yasha_and_kaya"]
+    ["kaya_and_sange", "sange_and_yasha", "yasha_and_kaya"],
+    ["armlet", "berserkers_sabatons"]
   ]
 }

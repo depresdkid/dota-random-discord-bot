@@ -1,3 +1,4 @@
+import asyncio
 import os
 import sys
 
@@ -76,13 +77,19 @@ async def random_build(
         )
         return
 
+    await interaction.response.defer()
+
     if not names:
         build = pool.roll()
-        embed, file = _solo_message(build)
-        await interaction.response.send_message(embed=embed, file=file)
-        return
+        embed, file = await asyncio.to_thread(_solo_message, build)
+    else:
+        players = pool.roll_party(names)
+        embed, file = await asyncio.to_thread(_party_message, players)
 
-    players = pool.roll_party(names)
+    await interaction.followup.send(embed=embed, file=file)
+
+
+def _party_message(players: list[tuple[str, Build]]) -> tuple[discord.Embed, discord.File]:
     lines = [f"**{name}** — {build.hero.name}" for name, build in players]
     embed = discord.Embed(
         title=f"Пати · {len(players)}",
@@ -92,7 +99,7 @@ async def random_build(
     embed.set_image(url="attachment://party.png")
     embed.set_footer(text="Случайный билд Dota 2")
     file = discord.File(render_party(players), filename="party.png")
-    await interaction.response.send_message(embed=embed, file=file)
+    return embed, file
 
 
 def _solo_message(build: Build) -> tuple[discord.Embed, discord.File]:

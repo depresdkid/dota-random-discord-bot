@@ -47,11 +47,17 @@
     "name": "Batrider",
     "attr": "all"
   },
-  {
+    {
     "id": 38,
     "key": "beastmaster",
     "name": "Beastmaster",
     "attr": "all"
+  },
+  {
+    "id": 150,
+    "key": "bex",
+    "name": "Bex & Bogg",
+    "attr": "int"
   },
   {
     "id": 4,
