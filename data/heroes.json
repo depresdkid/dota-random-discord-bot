@@ -330,12 +330,6 @@
     "attr": "int"
   },
   {
-    "id": 80,
-    "key": "lone_druid",
-    "name": "Lone Druid",
-    "attr": "agi"
-  },
-  {
     "id": 48,
     "key": "luna",
     "name": "Luna",
